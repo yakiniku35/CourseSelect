@@ -1,6 +1,11 @@
 public class courseParser {
-    public static void main(String[] args){
 
+    // 8	405898001	資料結構與演算法Data Structures and Algorithms	3.0選	許志堅	113
+    // 一D56 / mon13-16 / 大智190101	正常	100	151	外院
+
+    public static void main(String[] args){
+        String s = "3.0選";
+        System.out.println(parseCredits(s));
     }
 
     /**
@@ -10,9 +15,9 @@ public class courseParser {
      * @return 回傳 ArrayList<Course>
      * @throws IllegalArgumentException 當輸入數值超出預期範圍時拋出
      */
-    public static parseAll(String text) {
-        return text;
-    }
+    // public static parseAll(String text) {
+    //     return text;
+    // }
 
     /**
      * turn String to Int
@@ -30,7 +35,15 @@ public class courseParser {
         }
         return foo;
     }
+
+    /**
+     * turn String score to Double score
+     * @param s score in String
+     * @return score in Double
+     */
+    public static double parseCredits(String s) {
+        String scoreInString = s.substring(0,3);
+        return Double.parseDouble(scoreInString);
+    }
 }
 
-// 8	405898001	資料結構與演算法Data Structures and Algorithms	3.0選	許志堅	113
-// 一D56 / mon13-16 / 大智190101	正常	100	151	外院
