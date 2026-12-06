@@ -42,8 +42,13 @@ public class courseParser {
      * @return score in Double
      */
     public static double parseCredits(String s) {
-        String scoreInString = s.substring(0,3);
-        return Double.parseDouble(scoreInString);
+        String creditInText = s.trim();
+        int end = 0;
+        while (end < creditInText.length() && (Character.isDigit(creditInText.charAt(end))
+        || creditInText.charAt(end) == '.')) {
+    end++;
+        }
+        return Double.parseDouble(creditInText.substring(0, end));
     }
 }
 
