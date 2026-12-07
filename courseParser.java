@@ -1,7 +1,11 @@
 import java.util.Arrays;
 import java.util.ArrayList;
-import java.util.List;
 
+/**
+ * 課程文字解析器。
+ * 將從學校選課系統複製下來的文字（一門課佔兩行、欄位以 Tab 分隔），
+ * 解析成課程資料。
+ */
 public class courseParser {
     public static void main(String[] args){
         String s = "3.0選";
@@ -37,7 +41,11 @@ public class courseParser {
                         "";
         // String f = a.trim();
         // System.out.println(f);
-        System.out.println(Arrays.toString(parseTwoLine("8\\t405898001\\t資料結構與演算法Data Structures and Algorithms\\t3.0選\\t許志堅\\t113\\n", "\"一D56 / mon13-16 / 大智190101\\t正常\\t100\\t151\\t外院\\t\\t\\t　\\n\"")));
+        String[] lines = a.split("\\R");
+        // System.out.println(parseTwoLine(lines[0], lines[1]));
+        for (int i = 0; i < lines.length; i++) {
+            System.out.println(i + ": " + isCourseFirstLine(lines[i]));
+        }
         // isCourseFirstLine(a);
         // System.out.println(isCourseFirstLine(a));
 
@@ -56,15 +64,18 @@ public class courseParser {
     // }
 
     /**
-     * turn String to Int
-     * @param s String parameter
-     * @return foo
-     * @throws NumberFormatException 當程式嘗試把「格式不符的字串」轉成數值型別
-     */
+     * 將字串轉成整數，轉換前會先去除前後空白（含全形空白）。
+     *
+     * @param s 要轉換的字串
+     * @return 轉換後的整數；若 s 為 null 或格式不是整數，回傳 -1
+    */
     public static int toInt(String s) {
+        if (s == null) {
+            return -1;
+        }
         int foo;
         try {
-            foo = Integer.parseInt(s);
+            foo = Integer.parseInt(s.strip());
         } 
         catch (NumberFormatException e) {
             foo = -1;
@@ -73,50 +84,93 @@ public class courseParser {
     }
 
     /**
-     * turn String score into int score
-     * @param s String score
-     * @return int score
-     */
+    * 從學分欄位取出學分數，例如 "3.0選" 會得到 3.0。
+    * 從字串開頭起，只讀取連續的數字與小數點，其餘文字（如「選」「群」「必」）會被忽略。
+    *
+    * @param s 學分欄位的原始字串
+    * @return 學分數（double）；若 s 為 null 或開頭不是數字，回傳 -1.0
+    */
     public static double parseCredits(String s) {
+        if (s == null) {
+            return -1.0;
+        }
         String creditInText = s.trim();
         int end = 0;
+        // parseCredits：輸入開頭不是數字時（end == 0）還是會丟例外
         while (end < creditInText.length() && (Character.isDigit(creditInText.charAt(end)) || creditInText.charAt(end) == '.')) {
             end++;
         }
-        return Double.parseDouble(creditInText.substring(0, end));
+        if (end == 0) {
+            return -1.0;
+        }
+        try {
+            return Double.parseDouble(creditInText.substring(0, end));
+        } catch (NumberFormatException e) {
+            return -1.0;
+        }
     }
 
     /**
-     * 
-     * @param line
-     * @return true if have 6 elements
-     */
+    * 判斷該行是否為一門課的第一行。
+    * 條件：去除前後空白後以 Tab 分割，共有 6 欄，且第 0 欄（序號）為正整數。
+    * 第二行的第 0 欄是時間地點（例如 "一D56 / mon13-16 / 大智190101"），
+    * 無法轉成整數，因此不會被誤判。
+    *
+    * @param line 單行文字
+    * @return 符合課程第一行特徵則回傳 true；null、空白行或其他情況回傳 false
+    */
     public static boolean isCourseFirstLine(String line) {
         if (line == null || line.strip().isEmpty()) {
             return false;
         }
         String[] parts = line.strip().split("\t",-1);
-        return parts.length == 6;
+        return parts.length == 6 && toInt(parts[0].strip()) > 0;
     }
 
-    public static String[] parseTwoLine(String line1, String line2) {
+
+    /**
+    * 將一門課的兩行文字解析成一筆課程資料。
+    * <p>
+    * 第一行欄位：序號、課號、課名（中英文合併）、學分、教師、（上課時段前綴，不使用）。<br>
+    * 第二行欄位：時間地點（以 " / " 分隔）、狀態、名額、申請人數、身分別。
+    *
+    * @param line1 課程的第一行文字
+    * @param line2 課程的第二行文字
+    * @return 解析成功的 Course 物件；若任一參數為 null、欄位數量不足
+    *         或時間地點格式不符，回傳 null
+    */
+    public static String parseTwoLine(String line1, String line2) {
+        if (line1 == null || line2 == null) {
+            return null;
+        }
         String[] p1 = line1.split("\t");
         String[] p2 = line2.split("\t",-1);
-        String[] parts = p2[0].split("\t",-1);
-        List<String> newList = new ArrayList<>(); // p1.length + p2.length...
-        newList.addAll(Arrays.asList(p1)); // addAll() 需要傳入 Collection，但 p1 是陣列。若 newList 是 List<String>，可用 Arrays.asList(p1) 包裝
-        // newList.addAll(Arrays.asList(p2));
-        newList.addAll(Arrays.asList(parts));
-        // newList.addAll(Arrays.asList(;p2).subList(1, p2.length));
-        return newList.toArray(new String[0]);
 
+        if (p1.length < 5 || p2.length < 5) { // p1 不存113
+            return null;
+        }
 
-        
-        // 切開並檢查長度：兩行各自 split("\t")，欄位數不夠就 return null（避免後面 parts[5] 直接當掉）。想一想：呼叫端拿到 null 要怎麼處理？
-        // 處理每個欄位前先清理：用 strip()，不要用 trim()，因為資料裡有全形空白 　。
-        // 處理 time 和 location：把 line2 的第 0 欄用 split(" / ") 切開，會得到 3 段：一D56、mon13-16、大智190101。其中第 3 段就是地點。
-        // 建立 Course：用組員（洪孜瑀）寫好的 constructor 或 setter 把值放進去。她的 Course 還沒給你的話，你可以先在自己的檔案裡寫一個簡單的暫時版本測試。
-        // 回傳 Course 物件。
+        for (int i = 0; i < p1.length; i++) {
+            p1[i] = p1[i].strip();
+        }
+
+        String[] timeLocParts = p2[0].split("/", -1);
+        if (timeLocParts.length < 3) {
+            return null;
+        }
+
+        String period = timeLocParts[0].strip(); // 一D56
+        String time = timeLocParts[1].strip(); // mon13-16
+        String location = timeLocParts[2].strip(); // 大智190101
+
+        for (int i = 1; i < p2.length; i++) {
+            p2[i] = p2[i].strip();
+        }
+
+        return period; // test
+        // Course course = new Course();
+        // return course;
+        // 回傳 course 物件
     }
 }
 
