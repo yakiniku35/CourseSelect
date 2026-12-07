@@ -1,0 +1,28 @@
+8	405898001	資料結構與演算法Data Structures and Algorithms	3.0選	許志堅	113
+一D56 / mon13-16 / 大智190101	正常	100	151	外院			　
+13	783007001	自然語言處理Natural Language Processing	3.0群	紀俊男	513
+五D56 / fri13-16 / 大仁200401資科電腦室	正常	60	73	外院(非大四)			　
+1	000603001	民法概要Civil Law	2.0選	戴瑀如	310
+三34 / wed10-12 / 法學院518講堂	正常	80	122	外院(非大四)			　
+14	ZU1005011	國際公法Public International Law	3.0群	陳玉潔	313
+三D56 / wed13-16 / 綜南270110	老師異動於2025/12/23	25	32	外院(非大四)			　
+4	070252001	歐洲人權公約與司法實踐Human Rights Conventions and Judicial Practice in Europe	3.0選	王士帆	316
+三78E / wed16-19 / 綜北270102	正常	15	73	外院(非大四)			　
+5	302795001	計算機程式設計Computer Programming	3.0選	蔡銘峰	113
+一D56 / mon13-16 / 商館260311	正常	30	73	外院(非大四)			　
+2	010003001	西洋外交史Western Diplomatic History	3.0群	劉蕭翔	516
+五78E / fri16-19 / 綜北270205	正常	70	79	外院(非大四)			　
+3	070250001	歐洲社會與歐盟政經問題European Societies and the EU's Political and Economic	3.0選	盧倩儀	513
+五D56 / fri13-16 / 學思040107	正常	10	77	外院(非大四)			　
+6	401142001	偵探社會學—推理小說賞析Sociology of Whodunit: Reading Crime Novels	3.0群	方孝謙	314
+三567 / wed14-17 / 大勇210405	正常	30	55	外院			　
+12	701011001	離散數學Discrete Mathematics	3.0必	張宜武	208
+二12四1 / tue08-10,thu08-09 / 大智190101	正常	140	51	外院(非大四)			　
+7	405897001	進階程式設計Advanced Computer Programming	3.0選	張景堯	509
+五234 / fri09-12 / 大勇210315	正常	40	24	外院			　
+9	501059011	英語語言發展史Development of the English Language	3.0選	鄭傳傑	509
+五234 / fri09-12 / 季陶340309	正常	40	17	本系本班(非大四)			　
+10	501066001	英國文學：1600至1800English Literature from 1600 to 1800	3.0群	吳易道	113
+一D56 / mon13-16 / 研究250206	正常	90	54	本系本班(非大四)			　
+11	508840001	土耳其休閒運動產業之發展Development of Leisure and Sports Industry in Turkey	3.0選	熊道天	213
+二D56 / tue13-16 / 道藩320218	正常	40	31	本院外系(非大四)			　
