@@ -33,7 +33,7 @@ public class CourseSorter {
         }
 
         for (int i = 0; i < n; i++) {
-            courses.get(i).setSeq(i + 1);
+            courses.get(i).setCourseSeq(i + 1);
         }
 
         return courses;
