@@ -1,6 +1,24 @@
 # Compiled class file
 *.class
 
+# Build output
+out/
+bin/
+target/
+build/
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
 # Log file
 *.log
 
