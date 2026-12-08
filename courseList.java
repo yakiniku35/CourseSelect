@@ -31,14 +31,14 @@ public class courseList {
         for (Course c : courses) {
             String probStr = showCalculated ? formatPercentage(c.getProbability()) : "-";
             String scoreStr = showCalculated ? formatScore(c.getScore()) : "-";
-            String timeLoc = c.getTime() + " / " + c.getLocation();
+            String timeLoc = c.getCourseTime() + " / " + c.getCourseLocation();
 
             System.out.printf("%-4d | %-10s | %-28s | %-5.1f | %-8s | %-18s | %-8s | %-8s%n",
-                    c.getSeq(),
-                    safeStr(c.getCode()),
-                    truncate(safeStr(c.getName()), 28),
-                    c.getCredit(),
-                    truncate(safeStr(c.getTeacher()), 8),
+                    c.getCourseSeq(),
+                    safeStr(c.getCourseCode()),
+                    truncate(safeStr(c.getCourseName()), 28),
+                    c.getCourseCredit(),
+                    truncate(safeStr(c.getCourseTeacher()), 8),
                     truncate(timeLoc, 18),
                     probStr,
                     scoreStr);
