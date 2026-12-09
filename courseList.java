@@ -24,56 +24,118 @@ public class CourseList {
             return;
         }
 
-        System.out.println("\n==================== 選課分析表格 ====================");
-        System.out.printf("%-4s | %-10s | %-28s | %-5s | %-8s | %-18s | %-8s | %-8s%n",
-                "序號", "科目代號", "科目名稱", "學分", "教師", "上課時間/地點", "機率", "分數");
-        System.out.println("--------------------------------------------------------------------------------------------------------");
+        String[] headers = {"序號", "科目代號", "科目名稱", "學分", "教師", "上課時間/地點", "機率", "分數"};
+        int[] widths = {3, 10, 28, 4, 8, 22, 7, 7};
+        boolean[] rightAlign = {true, false, false, true, false, false, true, true};
+
+        System.out.println();
+        System.out.println(border('┌', '┬', '┐', widths));
+        System.out.println(row(headers, widths, new boolean[headers.length]));
+        System.out.println(border('├', '┼', '┤', widths));
 
         for (Course c : courses) {
-        	if(c == null) {
-        		continue;
-        	}
-        	
+            if (c == null) {
+                continue;
+            }
+
             String probStr = showCalculated ? formatPercentage(c.getProbability()) : "-";
             String scoreStr = showCalculated ? formatScore(c.getScore()) : "-";
             String timeLoc = safeStr(c.getCourseTime()) + " / " + safeStr(c.getCourseLocation());
 
-            System.out.printf("%-4d | %-10s | %-28s | %-5s | %-8s | %-18s | %-8s | %-8s%n",
-                    c.getCourseSeq(),
-                    truncate(safeStr(c.getCourseCode()), 10),
-                    truncate(safeStr(c.getCourseName()), 28),
-                    formatCredit(c.getCourseCredit()),
-                    truncate(safeStr(c.getCourseTeacher()), 8),
-                    truncate(timeLoc, 18),
-                    truncate(probStr, 8),
-                    truncate(scoreStr, 8));
+            String[] cells = {
+                String.valueOf(c.getCourseSeq()),
+                safeStr(c.getCourseCode()),
+                safeStr(c.getCourseName()),
+                formatCredit(c.getCourseCredit()),
+                safeStr(c.getCourseTeacher()),
+                timeLoc,
+                probStr,
+                scoreStr
+            };
+            System.out.println(row(cells, widths, rightAlign));
         }
-        System.out.println("========================================================\n");
+        System.out.println(border('└', '┴', '┘', widths));
+        System.out.println();
+    }
+
+    private static String border(char left, char mid, char right, int[] widths) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(left);
+        for (int i = 0; i < widths.length; i++) {
+            sb.append("─".repeat(widths[i] + 2));
+            sb.append(i < widths.length - 1 ? mid : right);
+        }
+        return sb.toString();
+    }
+
+    private static String row(String[] cells, int[] widths, boolean[] rightAlign) {
+        StringBuilder sb = new StringBuilder("│");
+        for (int i = 0; i < cells.length; i++) {
+            String text = truncate(cells[i], widths[i]);
+            String pad = " ".repeat(widths[i] - displayWidth(text));
+            sb.append(' ').append(rightAlign[i] ? pad + text : text + pad).append(" │");
+        }
+        return sb.toString();
+    }
+
+    private static int charWidth(int cp) {
+        boolean wide = (cp >= 0x1100 && cp <= 0x115F)
+                || (cp >= 0x2E80 && cp <= 0xA4CF)
+                || (cp >= 0xAC00 && cp <= 0xD7A3)
+                || (cp >= 0xF900 && cp <= 0xFAFF)
+                || (cp >= 0xFE30 && cp <= 0xFE6F)
+                || (cp >= 0xFF00 && cp <= 0xFF60)
+                || (cp >= 0xFFE0 && cp <= 0xFFE6);
+        return wide ? 2 : 1;
+    }
+
+    private static int displayWidth(String s) {
+        int width = 0;
+        for (int i = 0; i < s.length(); ) {
+            int cp = s.codePointAt(i);
+            width += charWidth(cp);
+            i += Character.charCount(cp);
+        }
+        return width;
     }
 
     private static String formatCredit(double credit) {
         if (Double.isNaN(credit) || credit < 0) {
             return "-";
         }
-        if(credit == (long)credit) {
-        	return String.valueOf((long)credit);
+        if (credit == (long) credit) {
+            return String.valueOf((long) credit);
         }
         return String.valueOf(credit);
     }
-   private static String safeStr(String s) {
-    	return s == null ? " " : s.trim();	
-    	}
-   private static String truncate(String s, int maxLen) {
-       	if(s == null || maxLen <= 0){
-       		return "";
-       	}
-       	if(s.length() <= maxLen) {
-       		return s;
-       	}
-       	if(maxLen == 1) {
-       		return "...";
-       	}
-       	return s.substring(0, maxLen - 1)+ "...";
+
+    private static String safeStr(String s) {
+        return s == null ? "" : s.trim(); // 已修改:改回空字串 ""，避免多餘空白
+    }
+
+    // 依顯示欄寬截斷，過長時以「…」結尾
+    private static String truncate(String s, int maxWidth) {
+        if (s == null || maxWidth <= 0) {
+            return "";
+        }
+        if (displayWidth(s) <= maxWidth) {
+            return s;
+        }
+        StringBuilder sb = new StringBuilder();
+        int width = 0;
+        for (int i = 0; i < s.length(); ) {
+            int cp = s.codePointAt(i);
+            int w = charWidth(cp);
+            if (width + w > maxWidth - 1) {
+                break;
+            }
+            sb.appendCodePoint(cp);
+            width += w;
+            i += Character.charCount(cp);
+        }
+        return sb.append('…').toString();
+    }
+} - 1)+ "...";
         
     }
 }
