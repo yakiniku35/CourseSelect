@@ -26,8 +26,8 @@ public class Main {
 	        ArrayList<Course> courses = new ArrayList<>();
 	        String[] lines = courseText.split("\\R");
 	        for(int i = 0; i < lines.length - 1; i++) {
-	        	if(courseParser.isCourseFirstLine(lines[i])) {
-	        		Course c = courseParser.parseTwoLine(lines[i], lines[i+1]);
+	        	if(CourseParser.isCourseFirstLine(lines[i])) {
+	        		Course c = CourseParser.parseTwoLine(lines[i], lines[i+1]);
 	        		if(c != null) {
 	        			courses.add(c);
 	        		}
@@ -41,10 +41,10 @@ public class Main {
 	            return;
 	        } 
 	        
-	        courseList.printTable(courses, false);
+	        CourseList.printTable(courses, false);
 
 	        System.out.println("=== 衝堂課程檢查 ===");
-	        String conflictReport = courseConflict.findConflicts(courses);
+	        String conflictReport = CourseConflict.findConflicts(courses);
 	        if (conflictReport == null || conflictReport.trim().isEmpty()) {
 	            System.out.println("目前選課清單中沒有衝堂的課程。");
 	        } else {
@@ -72,7 +72,7 @@ public class Main {
 	        courses = CourseSorter.sortByScore(courses);
 
 	        System.out.println("=== 推薦志願排序結果 ===");
-	        courseList.printTable(courses, true);
+	        CourseList.printTable(courses, true);
 	        scanner.close();
 	        }
 

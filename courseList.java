@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class courseList {
+public class CourseList {
 	
     public static String formatPercentage(Double probability) {
         if (probability == null || Double.isNaN(probability) || probability < 0.0) {

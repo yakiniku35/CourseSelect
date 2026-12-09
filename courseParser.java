@@ -5,7 +5,7 @@ import java.util.ArrayList;
  * 將從學校選課系統複製下來的文字（一門課佔兩行、欄位以 Tab 分隔），
  * 解析成課程資料。
  */
-public class courseParser {
+public class CourseParser {
 
     /**
      * 將字串轉成整數，轉換前會先去除前後空白（含全形空白）。

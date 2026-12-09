@@ -1,5 +1,5 @@
 import java.util.ArrayList;
-public class courseConflict {
+public class CourseConflict {
 
 	    public static boolean hasConflict(Course a, Course b) {
 	        String timeA = a.getCourseTime();
