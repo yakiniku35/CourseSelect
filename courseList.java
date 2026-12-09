@@ -25,7 +25,7 @@ public class CourseList {
         }
 
         String[] headers = {"序號", "科目代號", "科目名稱", "學分", "教師", "上課時間/地點", "機率", "分數"};
-        int[] widths = {3, 10, 28, 4, 8, 22, 7, 7};
+        int[] widths = {8, 10, 56, 4, 10, 52, 7, 7};
         boolean[] rightAlign = {true, false, false, true, false, false, true, true};
 
         System.out.println();
