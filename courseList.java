@@ -135,7 +135,4 @@ public class CourseList {
         }
         return sb.append('…').toString();
     }
-} - 1)+ "...";
-        
-    }
 }
