@@ -31,8 +31,8 @@ public class Main {
 	        ArrayList<Course> courses = new ArrayList<>();
 	        String[] lines = courseText.split("\\R");
 	        for(int i = 0; i < lines.length - 1; i++) {
-	        	if(courseParser.isCourseFirstLine(lines[i])) {
-	        		Course c = courseParser.parseTwoLine(lines[i], lines[i+1]);
+	        	if(CourseParser.isCourseFirstLine(lines[i])) {
+	        		Course c = CourseParser.parseTwoLine(lines[i], lines[i+1]);
 	        		if(c != null) {
 	        			courses.add(c);
 	        		}
@@ -102,7 +102,7 @@ public class Main {
 	                if (b == null) {
 	                    continue;
 	                }
-	                if (courseConflict.hasConflict(a, b)) {
+	                if (CourseConflict.hasConflict(a, b)) {
 	                    conflictMap.computeIfAbsent(nameA, k -> new LinkedHashSet<>())
 	                            .add(safeCourseName(b));
 	                }
