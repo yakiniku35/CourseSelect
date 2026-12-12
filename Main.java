@@ -28,17 +28,7 @@ public class Main {
 	            return;
 	        }
 
-	        ArrayList<Course> courses = new ArrayList<>();
-	        String[] lines = courseText.split("\\R");
-	        for(int i = 0; i < lines.length - 1; i++) {
-	        	if(CourseParser.isCourseFirstLine(lines[i])) {
-	        		Course c = CourseParser.parseTwoLine(lines[i], lines[i+1]);
-	        		if(c != null) {
-	        			courses.add(c);
-	        		}
-	        		i++;
-	        	}
-	        }
+	        ArrayList<Course> courses = CourseParser.parseAll(courseText);
 	        
 	        if (courses.isEmpty()) {
 	            System.out.println("未能解析出任何有效課程，請檢查貼上的格式是否正確。");
