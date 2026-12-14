@@ -16,6 +16,10 @@ public class Main {
 	        while (scanner.hasNextLine()) {
 	            String line = scanner.nextLine();
 	            if (line.isEmpty()) {
+	                // 從網頁複製時開頭常帶有空行，內容開始前的空行直接略過
+	                if (rawInput.length() == 0) {
+	                    continue;
+	                }
 	                break;
 	            }
 	            rawInput.append(line).append("\n");
