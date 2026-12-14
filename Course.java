@@ -1,4 +1,3 @@
-package src;
 public class Course {
     
     private int seq;              // 序號
