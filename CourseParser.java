@@ -112,8 +112,7 @@ public class CourseParser {
         }
 
         // 時間地點：一D56 / mon13-16 / 大智190101
-        // 這裡取「時間」與「地點」，前綴的「一D56」不使用
-        String time = timeLocParts[1].strip(); // mon13-16
+        String time = timeLocParts[0].strip(); // 一D56 取前綴比較好比對
         String location = timeLocParts[2].strip(); // 大智190101
 
         int seq = toInt(p1[0]);
